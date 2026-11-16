@@ -1,0 +1,39 @@
+{
+  "name": "promptspec",
+  "version": "1.0.0",
+  "description": "Zero-dependency declarative prompt contract and regression testing framework for CI/CD pipelines. Verify JSON schemas, token limits, latency, and assertions across OpenAI, Anthropic, Gemini, and local LLMs.",
+  "main": "src/index.js",
+  "bin": {
+    "promptspec": "bin/promptspec.js"
+  },
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/**/*.test.js",
+    "start": "node bin/promptspec.js"
+  },
+  "keywords": [
+    "ai",
+    "prompt-engineering",
+    "prompt-testing",
+    "evals",
+    "ci-cd",
+    "testing",
+    "llm",
+    "openai",
+    "anthropic",
+    "gemini"
+  ],
+  "author": "Amit Gupta <32707843+yoursamitgupta@users.noreply.github.com> (https://github.com/yoursamitgupta)",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yoursamitgupta/promptspec.git"
+  },
+  "bugs": {
+    "url": "https://github.com/yoursamitgupta/promptspec/issues"
+  },
+  "homepage": "https://github.com/yoursamitgupta/promptspec#readme",
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

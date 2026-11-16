@@ -1,0 +1,24 @@
+[
+  {
+    "name": "Invoice Parser - Valid Case",
+    "prompt": "Extract JSON from: Invoice #9081 from Acme Corp for $1,250.00 due on Nov 30",
+    "mockResponse": "{\"invoice_id\": \"9081\", \"vendor\": \"Acme Corp\", \"total\": 1250.00, \"currency\": \"USD\"}",
+    "assert": {
+      "json_valid": true,
+      "has_keys": ["invoice_id", "vendor", "total", "currency"],
+      "contains": "Acme Corp",
+      "not_contains": "error",
+      "max_tokens": 150
+    }
+  },
+  {
+    "name": "Sentiment Classifier - Edge Case",
+    "prompt": "Classify sentiment of: 'The service was acceptable, but delivery took 2 weeks'",
+    "mockResponse": "{\"sentiment\": \"mixed\", \"confidence\": 0.88}",
+    "assert": {
+      "json_valid": true,
+      "has_keys": ["sentiment", "confidence"],
+      "matches_regex": "\"sentiment\":\\s*\"(positive|negative|neutral|mixed)\""
+    }
+  }
+]
