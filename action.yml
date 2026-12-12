@@ -1,0 +1,18 @@
+name: 'AI Eval Regression Gate (PromptSpec)'
+description: 'Run golden-dataset AI evals (schema, deterministic rules, judge accuracy, p95 latency) and post a PR regression report'
+inputs:
+  dataset:
+    description: 'Path to golden dataset JSON file'
+    required: false
+    default: 'examples/golden_dataset.json'
+  min-accuracy:
+    description: 'Minimum accuracy threshold (0.0 - 1.0)'
+    required: false
+    default: '0.85'
+  max-p95-ms:
+    description: 'Maximum allowed p95 latency in milliseconds'
+    required: false
+    default: '1500'
+runs:
+  using: 'node20'
+  main: 'bin/ai-eval-gate.js'

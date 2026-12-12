@@ -4,12 +4,15 @@
   "description": "Zero-dependency declarative prompt contract and regression testing framework for CI/CD pipelines. Verify JSON schemas, token limits, latency, and assertions across OpenAI, Anthropic, Gemini, and local LLMs.",
   "main": "src/index.js",
   "bin": {
-    "promptspec": "bin/promptspec.js"
+    "promptspec": "bin/promptspec.js",
+    "ai-eval-gate": "bin/ai-eval-gate.js"
   },
   "type": "module",
   "scripts": {
     "test": "node --test test/**/*.test.js",
-    "start": "node bin/promptspec.js"
+    "start": "node bin/promptspec.js",
+    "demo": "node bin/ai-eval-gate.js demo",
+    "benchmark": "node benchmarks/run.js"
   },
   "keywords": [
     "ai",

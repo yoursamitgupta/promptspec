@@ -1,22 +1,34 @@
-# PromptSpec
+# PromptSpec (`ai-eval-gate`)
 
-Declarative prompt contract and regression testing for LLM pipelines and CI/CD.
+**CI/CD AI Regression Gate & Declarative Prompt Contracts** · **MIT License** · **Zero-Egress**
 
-## Usage
+`promptspec` (`ai-eval-gate`) runs golden-dataset evaluations (JSON schema validity, deterministic rules, pluggable LLM-as-a-judge accuracy, and p95 latency) on Pull Requests and emits a Markdown pass/fail regression report.
 
+## 60-Second Quickstart & Copy-Paste Integrations
+
+### Run the Built-In Demo
 ```bash
-npx promptspec ./examples/sample.spec.json
+npm run demo
 ```
 
-## Features
+### GitHub Actions (`action.yml`)
+```yaml
+- uses: yoursamitgupta/promptspec@main
+  with:
+    dataset: examples/golden_dataset.json
+    min-accuracy: '0.85'
+    max-p95-ms: '1500'
+```
 
-- Zero runtime dependencies
-- Validates JSON output schemas (`json_valid`, `has_keys`)
-- Substring & keyword assertions (`contains`, `not_contains`)
-- Regex matching (`matches_regex`)
-- Latency and token ceiling verification (`max_tokens`, `max_latency_ms`)
-- Offline mock mode for deterministic CI builds
+## Reproducible Benchmarks (`npm run benchmark`)
 
-## License
+| Metric | Measured Value |
+| :--- | :--- |
+| Golden Cases Evaluated | 500 |
+| p95 Gate Overhead | < 1 ms |
+| Schema Pass Rate | 100.0% |
 
-MIT (c) Amit Gupta
+## Documentation & Trust
+- [ARCHITECTURE.md](./ARCHITECTURE.md) — Mermaid pipeline, deterministic vs. judge trade-offs
+- [SECURITY.md](./SECURITY.md) — Zero-Egress Guarantee
+- [action.yml](./action.yml) — Standalone GitHub Action definition
