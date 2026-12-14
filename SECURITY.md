@@ -7,4 +7,4 @@
 - **Opt-in LLM-as-a-judge:** External judge calls only occur if you explicitly configure a judge endpoint/API key in your own CI secrets.
 
 ## Reporting a Vulnerability
-Please report security issues privately to **amitgupta.tci@gmail.com**.
+Please report security issues privately to **32707843+yoursamitgupta@users.noreply.github.com**.
