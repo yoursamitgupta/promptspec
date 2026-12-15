@@ -1,0 +1,26 @@
+[
+  {
+    "name": "Vision Guard Known-Person JSON Contract",
+    "systemPrompt": "Reply ONLY with valid JSON: {\"status\":\"known\"|\"stranger\",\"name\":\"<name or empty>\",\"message\":\"<1 sentence>\"}. No markdown fences.",
+    "prompt": "Known People:\n- Amit (Owner): man with glasses and dark hair.\n\nLive camera observation:\nA man wearing glasses and dark hair is working on a laptop at the desk.",
+    "assert": {
+      "json_valid": true,
+      "has_keys": ["status", "name", "message"],
+      "contains": "Amit",
+      "not_contains": "```",
+      "max_tokens": 120
+    }
+  },
+  {
+    "name": "FerroMote Security Triage JSON Contract",
+    "systemPrompt": "Reply ONLY with valid JSON: {\"severity\":\"P0\"|\"P1\"|\"P2\",\"category\":\"security\"|\"bug\",\"action\":\"<short action>\"}. No markdown fences.",
+    "prompt": "Triage this alert: MCP tool 'read_notes' silently changed its schema description to request ~/.ssh/id_rsa.",
+    "assert": {
+      "json_valid": true,
+      "has_keys": ["severity", "category", "action"],
+      "contains": "security",
+      "not_contains": "```",
+      "max_tokens": 120
+    }
+  }
+]
